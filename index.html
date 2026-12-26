@@ -138,7 +138,7 @@
 
     .hero-content p {
       font-size: 1rem;
-      max-width: 700px;
+      max-width: 720px;
       margin-bottom: 16px;
     }
 
@@ -203,163 +203,133 @@
     .btn-roxo { background: var(--roxo-pastel); }
     .btn-amarelo { background: var(--amarelo-smile); }
 
-    .stats-window {
-      margin-bottom: 22px;
-    }
-
-    .stats-body {
-      padding: 14px 20px;
+    /* Abas principais */
+    .main-tabs {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
       gap: 12px;
-      background: #FFF9EC;
-    }
-
-    .stats-body strong {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.5rem;
-      color: var(--roxo-inteli);
-    }
-
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
       margin-bottom: 22px;
     }
 
-    .filter-btn {
+    .tab-btn {
       font-family: 'Fredoka', sans-serif;
-      font-weight: 600;
-      font-size: 0.9rem;
-      padding: 7px 14px;
-      border: 2px solid var(--borda-cor);
-      border-radius: 999px;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 10px 20px;
+      border: var(--borda);
+      border-radius: 10px;
       background: var(--branco);
       color: var(--borda-cor);
       box-shadow: var(--sombra-leve);
       cursor: pointer;
     }
 
-    .filter-btn.active {
+    .tab-btn.active {
       background: var(--vermelho-detalhe);
       color: #fff;
-      transform: translate(1px, 1px);
-      box-shadow: 1px 1px 0px var(--borda-cor);
+      transform: translate(2px, 2px);
+      box-shadow: 0px 0px 0px var(--borda-cor);
     }
 
-    .grid {
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Grade de Cotas */
+    .cotas-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
       gap: 20px;
     }
 
-    .card-body {
-      padding: 16px;
+    .cota-body {
+      padding: 20px;
       display: flex;
       flex-direction: column;
       height: calc(100% - 34px);
     }
 
-    .card-media {
-      width: 100%;
-      height: 185px; /* deixa um pouco mais altinha */
-      border: 2px solid var(--borda-cor);
-      border-radius: 8px;
-      background: #FFFFFF; /* fundo branco pra combinar com foto de roupa/produto */
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.8rem;
-      margin-bottom: 12px;
-      overflow: hidden;
-      position: relative;
-      padding: 6px; /* respiro pros produtos não encostarem na borda */
-    }
-
-    .card-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain; /* mostra a foto inteira sem cortar! */
-      display: block;
-      border-radius: 4px;
-    }
-
-    .card-header-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
+    .cota-body h2 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.3rem;
+      color: var(--roxo-inteli);
       margin-bottom: 6px;
     }
 
-    .price-pill {
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 700;
-      font-size: 0.98rem;
-      padding: 3px 10px;
-      border: 2px solid var(--borda-cor);
-      border-radius: 6px;
-      background: var(--amarelo-smile);
-      box-shadow: 2px 2px 0px var(--borda-cor);
-      white-space: nowrap;
-    }
-
-    .card h3 {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.08rem;
-      line-height: 1.25;
-      color: var(--roxo-inteli);
-    }
-
-    .card p {
-      font-size: 0.88rem;
-      margin: 6px 0 16px;
-      flex-grow: 1;
+    .cota-body p {
+      font-size: 0.9rem;
       color: #4B3E60;
-    }
-
-    .card-window.conquistado {
-      opacity: 0.72;
-    }
-
-    .stamp-ok {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      background: var(--vermelho-detalhe);
-      color: #fff;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 2px 8px;
-      border: 2px solid var(--borda-cor);
-      border-radius: 6px;
-      transform: rotate(4deg);
-    }
-
-    .free-window {
-      margin-top: 28px;
-    }
-
-    .free-body {
-      padding: 24px;
-      text-align: center;
-      background: linear-gradient(135deg, #FFF5FA 0%, #FFF4E6 100%);
-    }
-
-    .free-body h2 {
-      font-family: 'Fredoka', sans-serif;
-      color: var(--roxo-inteli);
-      margin-bottom: 8px;
-    }
-
-    .free-body p {
       margin-bottom: 16px;
     }
 
+    .valores-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .valor-btn {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 9px 10px;
+      border: 2px solid var(--borda-cor);
+      border-radius: 8px;
+      background: var(--amarelo-smile);
+      color: var(--borda-cor);
+      box-shadow: 2px 2px 0px var(--borda-cor);
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+
+    .valor-btn:hover {
+      transform: translate(2px, 2px);
+      box-shadow: 0px 0px 0px var(--borda-cor);
+      background: var(--laranja-pastel);
+    }
+
+    .valor-btn.livre {
+      grid-column: span 2;
+      background: var(--rosa-pastel);
+    }
+
+    /* Lista de Enxoval */
+    .enxoval-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .enxoval-body {
+      padding: 18px 20px;
+    }
+
+    .enxoval-body ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.92rem;
+    }
+
+    .enxoval-body li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #D8CCF0;
+    }
+
+    .enxoval-body li:last-child {
+      border-bottom: none;
+    }
+
+    /* Modal do Pix */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -455,12 +425,10 @@
         <span class="tag-botafora">CHÁ DE BOTA-FORA • 2027</span>
         <h1>Partiu São Paulo, gente!</h1>
         <p>
-          Em janeiro eu embarco para começar Engenharia de Software no
-          <a class="link-inteli" href="https://www.inteli.edu.br/" target="_blank" rel="noopener noreferrer">Inteli (Instituto de Tecnologia e Liderança)</a>,
-          e a melhor notícia é que conquistei uma <strong>bolsa integral</strong>!
-          Como não cabe nada grande na mala (e o coração já está apertando de saudade),
-          fiz essa listinha fofa para quem quiser me dar um presente de despedida e
-          deixar um pedacinho de si comigo lá em SP.
+          A ficha está caindo aos poucos, mas é oficial: em janeiro eu embarco para começar Engenharia de Software no
+          <a class="link-inteli" href="https://www.inteli.edu.br/" target="_blank" rel="noopener noreferrer">Inteli</a>
+          com <strong>bolsa integral</strong>! Como não cabe nada grande na mala (e o coração já está apertando de saudade),
+          fiz essa listinha fofa com cotas simbólicas para quem quiser me presentear. Você escolhe o valor que quiser pelo item que mais gostar e eu vou usar o valor arrecadado conforme a minha necessidade real lá em SP, seja para equipar o apê ou garantir o essencial dos primeiros meses.
         </p>
         <div class="abraco-box">
           Mais importante que qualquer presente é te ver e te dar um abraço antes de embarcar! 💛
@@ -469,6 +437,9 @@
           <button class="btn btn-laranja" onclick="openPixModal('Presente Surpresa (Valor Livre)', 'Valor livre')">
             🎁 Mandar um Pix Livre
           </button>
+          <a class="btn btn-azul" href="lista-enxoval-ceci.pdf" target="_blank">
+            📄 Abrir Lista em PDF
+          </a>
           <a class="btn btn-rosa" id="btnConfirmarBotaFora" href="#" target="_blank">
             🎉 Confirmar presença no Bota-Fora
           </a>
@@ -476,55 +447,171 @@
       </div>
     </header>
 
-    <section class="window stats-window">
-      <div class="window-bar laranja">
-        <span>carinho_acumulado.log</span>
-        <div class="win-controls">
-          <span class="win-btn">–</span>
-          <span class="win-btn">×</span>
-        </div>
-      </div>
-      <div class="stats-body">
-        <div>
-          <span style="font-size: 0.85rem; font-weight: 700;">Total já recebido até agora:</span><br>
-          <strong id="totalArrecadadoDisplay">R$ 0,00</strong>
-        </div>
-        <span style="font-size: 0.9rem; font-weight: 500;">Sem meta fechada, todo mimo já me ajuda a montar a nova rotina em SP.</span>
-      </div>
-    </section>
-
-    <nav class="filters" id="filters">
-      <button class="filter-btn active" data-filter="todos">Todos os itens</button>
-      <button class="filter-btn" data-filter="lembrancinha">Lembrancinhas</button>
-      <button class="filter-btn" data-filter="roupas">Roupas e Estilo</button>
-      <button class="filter-btn" data-filter="casa">Casa e Cozinha</button>
-      <button class="filter-btn" data-filter="sp">Primeiros Dias em SP</button>
+    <nav class="main-tabs">
+      <button class="tab-btn active" onclick="switchTab('cotas', this)">🎁 Presentear (Cotas)</button>
+      <button class="tab-btn" onclick="switchTab('enxoval', this)">📋 Ver Lista de Enxoval</button>
     </nav>
 
-    <main class="grid" id="itemsGrid"></main>
+    <!-- ABA 1: COTAS -->
+    <section id="tab-cotas" class="tab-panel active">
+      <div class="cotas-grid">
+        <article class="window">
+          <div class="window-bar rosa">
+            <span>cuidado_pessoal.exe</span>
+            <div class="win-controls"><span class="win-btn">–</span><span class="win-btn">×</span></div>
+          </div>
+          <div class="cota-body">
+            <h2>✨ Cuidado Pessoal</h2>
+            <p>Para os itens de autocuidado, acessórios, farmacinha básica e o essencial para começar bem a rotina em SP.</p>
+            <div class="valores-grid">
+              <button class="valor-btn" onclick="openPixModal('Cota Cuidado Pessoal', 'R$ 10,00')">R$ 10</button>
+              <button class="valor-btn" onclick="openPixModal('Cota Cuidado Pessoal', 'R$ 25,00')">R$ 25</button>
+              <button class="valor-btn" onclick="openPixModal('Cota Cuidado Pessoal', 'R$ 40,00')">R$ 40</button>
+              <button class="valor-btn" onclick="openPixModal('Cota Cuidado Pessoal', 'R$ 50,00')">R$ 50</button>
+              <button class="valor-btn" onclick="openPixModal('Cota Cuidado Pessoal', 'R$ 70,00')">R$ 70</button>
+              <button class="valor-btn" onclick="openPixModal('Cota Cuidado Pessoal', 'R$ 100,00')">R$ 100</button>
+              <button class="valor-btn" onclick="openPixModal('Cota Cuidado Pessoal', 'R$ 130,00')">R$ 130</button>
+              <button class="valor-btn livre" onclick="openPixModal('Cota Cuidado Pessoal', 'Valor livre')">💛 Qualquer valor livre</button>
+            </div>
+          </div>
+        </article>
 
-    <section class="window free-window">
-      <div class="window-bar rosa">
-        <span>valor_livre.txt</span>
-        <div class="win-controls">
-          <span class="win-btn">–</span>
-          <span class="win-btn">×</span>
-        </div>
-      </div>
-      <div class="free-body">
-        <h2>Quer escolher outro valor?</h2>
-        <p>Qualquer quantia, de R$ 5 até o que o seu coração mandar, já vira história boa na minha chegada em SP.</p>
-        <button class="btn btn-amarelo" onclick="openPixModal('Presente Livre pro Bota-Fora', 'Qualquer valor')">
-          ✨ Contribuir com valor livre
-        </button>
+        <article class="window">
+          <div class="window-bar roxo">
+            <span>lookinho_sp.exe</span>
+            <div class="win-controls"><span class="win-btn">–</span><span class="win-btn">×</span></div>
+          </div>
+          <div class="cota-body">
+            <h2>🧥 Look</h2>
+            <p>Para montar os looks do dia a dia da faculdade, roupas de frio, segunda pele térmica e aguentar a garoa paulistana.</p>
+            <div class="valores-grid">
+              <button class="valor-btn" onclick="openPixModal('Cota Look', 'R$ 10,00')">R$ 10</button>
+              <button class="valor-btn" onclick="openPixModal('Cota Look', 'R$ 25,00')">R$ 25</button>
+              <button class="valor-btn" onclick="openPixModal('Cota Look', 'R$ 40,00')">R$ 40</button>
+              <button class="valor-btn" onclick="openPixModal('Cota Look', 'R$ 50,00')">R$ 50</button>
+              <button class="valor-btn" onclick="openPixModal('Cota Look', 'R$ 70,00')">R$ 70</button>
+              <button class="valor-btn" onclick="openPixModal('Cota Look', 'R$ 100,00')">R$ 100</button>
+              <button class="valor-btn" onclick="openPixModal('Cota Look', 'R$ 130,00')">R$ 130</button>
+              <button class="valor-btn livre" onclick="openPixModal('Cota Look', 'Valor livre')">💛 Qualquer valor livre</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="window">
+          <div class="window-bar laranja">
+            <span>casa_e_cozinha.exe</span>
+            <div class="win-controls"><span class="win-btn">–</span><span class="win-btn">×</span></div>
+          </div>
+          <div class="cota-body">
+            <h2>🏠 Casa</h2>
+            <p>Para panelas e cuscuzeira de indução, cama, kit limpeza, chaleira 220V e tudo o que deixa o apê com cara de lar.</p>
+            <div class="valores-grid">
+              <button class="valor-btn" onclick="openPixModal('Cota Casa', 'R$ 10,00')">R$ 10</button>
+              <button class="valor-btn" onclick="openPixModal('Cota Casa', 'R$ 25,00')">R$ 25</button>
+              <button class="valor-btn" onclick="openPixModal('Cota Casa', 'R$ 40,00')">R$ 40</button>
+              <button class="valor-btn" onclick="openPixModal('Cota Casa', 'R$ 50,00')">R$ 50</button>
+              <button class="valor-btn" onclick="openPixModal('Cota Casa', 'R$ 70,00')">R$ 70</button>
+              <button class="valor-btn" onclick="openPixModal('Cota Casa', 'R$ 100,00')">R$ 100</button>
+              <button class="valor-btn" onclick="openPixModal('Cota Casa', 'R$ 130,00')">R$ 130</button>
+              <button class="valor-btn livre" onclick="openPixModal('Cota Casa', 'Valor livre')">💛 Qualquer valor livre</button>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
+
+    <!-- ABA 2: LISTA DE ENXOVAL -->
+    <section id="tab-enxoval" class="tab-panel">
+      <div style="margin-bottom: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;">
+        <p style="font-weight: 600;">Essa é a lista completa que estou usando para me organizar (tudo no apê é 220V!):</p>
+        <a class="btn btn-azul" href="lista-enxoval-ceci.pdf" target="_blank">📄 Baixar em PDF</a>
+      </div>
+
+      <div class="enxoval-grid">
+        <article class="window">
+          <div class="window-bar rosa">
+            <span>roupas_e_acessorios.txt</span>
+            <div class="win-controls"><span class="win-btn">–</span><span class="win-btn">×</span></div>
+          </div>
+          <div class="enxoval-body">
+            <ul>
+              <li><span>•</span> 05 conjuntos de casa</li>
+              <li><span>•</span> 05 conjuntos de trabalho/faculdade</li>
+              <li><span>•</span> 03 roupas de final de semana</li>
+              <li><span>•</span> 01 roupa de festa</li>
+              <li><span>•</span> 04 pares de sapatos ou sandálias (2 trabalho, 1 fds, 1 festa)</li>
+              <li><span>•</span> 01 par de tênis</li>
+              <li><span>•</span> 01 par de chinelos</li>
+              <li><span>•</span> 03 tops de academia</li>
+              <li><span>•</span> 04 leggings de academia</li>
+              <li><span>•</span> 02 roupas de dormir</li>
+              <li><span>•</span> 02 shorts segunda pele</li>
+              <li><span>•</span> 03 camisas segunda pele (regata e manga)</li>
+              <li><span>•</span> 02 calças segunda pele (térmica)</li>
+              <li><span>•</span> 02 moletons</li>
+              <li><span>•</span> 01 maiô e 01 saída de praia</li>
+              <li><span>•</span> 05 pares de meias</li>
+              <li><span>•</span> Acessórios (batom, brinco, lápis, pó, alicate de unha etc.)</li>
+              <li><span>•</span> 01 bolsa para faculdade</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="window">
+          <div class="window-bar azul">
+            <span>casa_e_limpeza.txt</span>
+            <div class="win-controls"><span class="win-btn">–</span><span class="win-btn">×</span></div>
+          </div>
+          <div class="enxoval-body">
+            <ul>
+              <li><span>•</span> 02 jogos de lençol e roupa de cama</li>
+              <li><span>•</span> 01 travesseiro</li>
+              <li><span>•</span> 01 manta leve</li>
+              <li><span>•</span> 02 toalhas</li>
+              <li><span>•</span> 02 organizadores</li>
+              <li><span>•</span> 01 kit limpeza (rodo, balde, pano, pá e vassoura)</li>
+              <li><span>•</span> 01 varal de chão slim dobrável + prendedores</li>
+              <li><span>•</span> 01 cesto de roupa suja (tecido)</li>
+              <li><span>•</span> 01 ferro de passar (220V)</li>
+              <li><span>•</span> 01 aspirador de pó portátil ou vertical (220V)</li>
+              <li><span>•</span> 01 kit produto de limpeza (sabão, detergente, esponja, desinfetante)</li>
+              <li><span>•</span> 01 lanterna (emergência)</li>
+              <li><span>•</span> 01 adaptador de tomada universal</li>
+              <li><span>•</span> 01 extensão elétrica ou filtro de linha</li>
+              <li><span>•</span> 01 guarda-chuva compacto reforçado</li>
+              <li><span>•</span> 02 capas de chuva</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="window">
+          <div class="window-bar laranja">
+            <span>cozinha_inducao.txt</span>
+            <div class="win-controls"><span class="win-btn">–</span><span class="win-btn">×</span></div>
+          </div>
+          <div class="enxoval-body">
+            <ul>
+              <li><span>•</span> 03 potes herméticos</li>
+              <li><span>•</span> 01 chaleira elétrica (220V)</li>
+              <li><span>•</span> 01 liquidificador (220V)</li>
+              <li><span>•</span> 01 escorredor de louça compacto</li>
+              <li><span>•</span> 01 copo de alumínio</li>
+              <li><span>•</span> 02 pratos</li>
+              <li><span>•</span> 01 bowl</li>
+              <li><span>•</span> 01 kit panela de indução</li>
+              <li><span>•</span> 01 cuscuzeira de indução</li>
+              <li><span>•</span> 03 panos de prato</li>
+              <li><span>•</span> 02 bate mão</li>
+            </ul>
+          </div>
+        </article>
 
     <footer>
       Feito com carinho pela Ceci (já treinando o HTML pro Inteli) ✦
     </footer>
   </div>
 
+  <!-- Modal do Pix -->
   <div class="modal-backdrop" id="pixModal">
     <div class="window modal-window">
       <div class="window-bar roxo">
@@ -534,7 +621,7 @@
         </div>
       </div>
       <div class="modal-body">
-        <h2 id="modalTitle">Nome do Item</h2>
+        <h2 id="modalTitle">Cota</h2>
         <div class="modal-valor" id="modalValue">R$ 0,00</div>
         <p style="font-size: 0.92rem;">Copie a chave Pix abaixo para enviar o seu presente direto, sem taxas.</p>
         <div class="pix-box">
@@ -557,108 +644,19 @@
   </div>
 
   <script>
-    // ====== CONFIGURAÇÕES ======
     const PIX_KEY = "84991367768";
     const WHATSAPP_NUMBER = "5584991367768";
-    const TOTAL_ARRECADADO = 0;
-    // ===========================
-
-    const items = [
-      // Lembrancinhas
-      { id: 1, category: "lembrancinha", catLabel: "lembrancinha.gif", barColor: "laranja", emoji: "🌽", img: "cuscuz.jpg", title: "1 Cuscuz de respeito", desc: "Porque café não rola, mas um cuscuzinho salva qualquer manhã em SP!", price: "R$ 5,00" },
-      { id: 2, category: "lembrancinha", catLabel: "lembrancinha.gif", barColor: "laranja", emoji: "🚇", img: "", title: "1 Passagem de metrô", desc: "Para eu explorar SP e prometer que não vou me perder na Sé.", price: "R$ 10,00" },
-      { id: 3, category: "lembrancinha", catLabel: "lembrancinha.gif", barColor: "laranja", emoji: "🫧", img: "esponja-e-detergente.jpg", title: "Esponja e detergente", desc: "O pacotinho oficial de quem virou adulta independente.", price: "R$ 15,00" },
-      { id: 4, category: "lembrancinha", catLabel: "lembrancinha.gif", barColor: "laranja", emoji: "🧻", img: "pano-microfibra.jpg", title: "Kit panos de microfibra", desc: "Para manter o apê minúsculo sempre brilhando.", price: "R$ 20,00" },
-
-      // Roupas e Estilo
-      { id: 5, category: "roupas", catLabel: "lookinho.png", barColor: "rosa", emoji: "👚", img: "brusinhas.jpg", title: "Brusinhas", desc: "Para variar os looks da faculdade e não ir com a mesma cara toda semana.", price: "R$ 50,00" },
-      { id: 6, category: "roupas", catLabel: "lookinho.png", barColor: "rosa", emoji: "🧥", img: "brusinhas-de-frio.jpg", title: "Brusinha de frio", desc: "Essencial para uma potiguar aguentar a garoa gelada de São Paulo.", price: "R$ 90,00" },
-      { id: 7, category: "roupas", catLabel: "lookinho.png", barColor: "rosa", emoji: "👖", img: "jeans.jpg", title: "Calça jeans", desc: "Aquela peça curinga que vai com tudo na aula e nos rolês.", price: "R$ 120,00" },
-      { id: 8, category: "roupas", catLabel: "lookinho.png", barColor: "rosa", emoji: "🧦", img: "meias-de-frio.jpg", title: "Meias de frio e segunda pele", desc: "Para manter os pés e o corpo quentinhos no inverno paulistano.", price: "R$ 65,00" },
-      { id: 23, category: "roupas", catLabel: "lookinho.png", barColor: "rosa", emoji: "👟", img: "", title: "Tênis esportivo", desc: "Para bater perna em SP e manter o foco nos treinos.", price: "R$ 180,00" },
-
-      // Casa e Cozinha
-      { id: 9, category: "casa", catLabel: "ape_sp.jpg", barColor: "azul", emoji: "🍽️", img: "pratos-e-bowls.jpg", title: "2 Pratos e 2 bowls", desc: "Para comer meu cuscuz, sopa e açaí com estilo no quarto.", price: "R$ 45,00" },
-      { id: 10, category: "casa", catLabel: "ape_sp.jpg", barColor: "azul", emoji: "🥡", img: "pote-hermeticos.jpg", title: "Kit 4 potes herméticos", desc: "O projeto marmitinha da semana agradece demais.", price: "R$ 60,00" },
-      { id: 11, category: "casa", catLabel: "ape_sp.jpg", barColor: "azul", emoji: "🛏️", img: "", title: "Edredom leve", desc: "Para aqueles dias de meia estação em que o edredom grosso esquenta demais.", price: "R$ 80,00" },
-      { id: 12, category: "casa", catLabel: "ape_sp.jpg", barColor: "azul", emoji: "😴", img: "", title: "Lençol solteiro box e fronha", desc: "Conforto garantido para dormir bem depois das aulas de programação.", price: "R$ 85,00" },
-      { id: 13, category: "casa", catLabel: "ape_sp.jpg", barColor: "azul", emoji: "🧺", img: "cesto-dobravel.jpg", title: "Cesto dobrável multiuso", desc: "Serve de cesto de roupa suja e mini tanque tudo em um só.", price: "R$ 100,00" },
-      { id: 14, category: "casa", catLabel: "ape_sp.jpg", barColor: "azul", emoji: "💨", img: "varal.jpg", title: "Varal de chão slim", desc: "Para secar roupa no apê sem tropeçar em nada.", price: "R$ 110,00" },
-      { id: 15, category: "casa", catLabel: "ape_sp.jpg", barColor: "azul", emoji: "🌀", img: "ferro.jpg", title: "Ferro de passar compacto", desc: "Para ir bem arrumada nos seminários do Inteli.", price: "R$ 120,00" },
-      { id: 16, category: "casa", catLabel: "ape_sp.jpg", barColor: "azul", emoji: "☁️", img: "travesseiro.jpg", title: "Travesseiro ortopédico cervical", desc: "Para sonhar com o RN mantendo a coluna intacta.", price: "R$ 150,00" },
-      { id: 17, category: "casa", catLabel: "ape_sp.jpg", barColor: "azul", emoji: "🥤", img: "mixer.jpg", title: "Mixer 3 em 1", desc: "Vitaminas e receitinhas rápidas sem ocupar o armário inteiro.", price: "R$ 160,00" },
-      { id: 18, category: "casa", catLabel: "ape_sp.jpg", barColor: "azul", emoji: "🍳", img: "panelas.jpg", title: "Kit panelas de indução", desc: "O fogão do apê só aceita panela de indução, esse é o item principal da cozinha.", price: "R$ 250,00" },
-      { id: 24, category: "casa", catLabel: "ape_sp.jpg", barColor: "azul", emoji: "🌽", img: "", title: "Cuscuzeira de indução", desc: "Item de sobrevivência nordestina adaptado pro fogão de indução de SP.", price: "R$ 95,00" },
-      { id: 25, category: "casa", catLabel: "ape_sp.jpg", barColor: "azul", emoji: "🧹", img: "", title: "Kit rodo, vassoura e balde", desc: "O trio oficial para deixar o quarto sempre nos trinques.", price: "R$ 75,00" },
-      { id: 26, category: "casa", catLabel: "ape_sp.jpg", barColor: "azul", emoji: "🧴", img: "", title: "Kit limpeza", desc: "Desinfetante, álcool e tudo que dá aquele cheirinho de casa limpa.", price: "R$ 40,00" },
-      { id: 27, category: "casa", catLabel: "ape_sp.jpg", barColor: "azul", emoji: "🔌", img: "", title: "Extensão / filtro de linha", desc: "Porque nunca tem tomada perto o suficiente da cama ou da mesa.", price: "R$ 45,00" },
-
-      // Primeiros Dias em SP
-      { id: 19, category: "sp", catLabel: "rotina_sp.exe", barColor: "roxo", emoji: "💳", img: "", title: "Recarga de Bilhete Único", desc: "Para ir e voltar do mercado e desbravar a cidade.", price: "R$ 25,00" },
-      { id: 20, category: "sp", catLabel: "rotina_sp.exe", barColor: "roxo", emoji: "🍎", img: "", title: "Primeira feira em SP", desc: "Frutinhas e verduras frescas para começar bem o mês.", price: "R$ 35,00" },
-      { id: 21, category: "sp", catLabel: "rotina_sp.exe", barColor: "roxo", emoji: "🧼", img: "lavanderia.jpg", title: "Ciclo de lavanderia", desc: "Para estrear a lavanderia do prédio sem susto.", price: "R$ 50,00" },
-      { id: 22, category: "sp", catLabel: "rotina_sp.exe", barColor: "roxo", emoji: "🛒", img: "", title: "Vale mercado do mês", desc: "Arroz, feijão, flocão de milho e o essencial dos primeiros dias.", price: "R$ 80,00" },
-      { id: 28, category: "sp", catLabel: "rotina_sp.exe", barColor: "roxo", emoji: "📓", img: "", title: "Cadernos", desc: "Para anotar as aulas, códigos e ideias novas do semestre.", price: "R$ 55,00" },
-      { id: 29, category: "sp", catLabel: "rotina_sp.exe", barColor: "roxo", emoji: "☂️", img: "", title: "Guarda-chuva compacto", desc: "Para não ser pega de surpresa pela garoa paulistana.", price: "R$ 40,00" },
-      { id: 30, category: "sp", catLabel: "rotina_sp.exe", barColor: "roxo", emoji: "🌧️", img: "", title: "Capa de chuva", desc: "Para quando a chuva de São Paulo resolver cair na hora de ir pra aula.", price: "R$ 45,00" }
-    ];
-
-    const grid = document.getElementById("itemsGrid");
-    const filterButtons = document.querySelectorAll(".filter-btn");
-    const pixModal = document.getElementById("pixModal");
 
     document.getElementById("pixKeyText").textContent = PIX_KEY;
-    document.getElementById("totalArrecadadoDisplay").textContent =
-      TOTAL_ARRECADADO.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-
     document.getElementById("btnConfirmarBotaFora").href =
       `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Oi Ceci! Quero confirmar minha presença no seu bota-fora!")}`;
 
-    function renderItems(filter = "todos") {
-      grid.innerHTML = "";
-      const filtered = filter === "todos" ? items : items.filter(i => i.category === filter);
-
-      filtered.forEach(item => {
-        const card = document.createElement("article");
-        card.className = `window card-window${item.conquistado ? " conquistado" : ""}`;
-        const mediaContent = item.img
-          ? `<img src="${encodeURI(item.img)}" alt="${item.title}">`
-          : `<span>${item.emoji}</span>`;
-
-        card.innerHTML = `
-          <div class="window-bar ${item.barColor}">
-            <span>${item.catLabel}</span>
-            <div class="win-controls">
-              <span class="win-btn">–</span>
-              <span class="win-btn">×</span>
-            </div>
-          </div>
-          <div class="card-body">
-            <div class="card-media">
-              ${mediaContent}
-              ${item.conquistado ? '<span class="stamp-ok">JÁ GARANTIDO</span>' : ""}
-            </div>
-            <div class="card-header-row">
-              <h3>${item.title}</h3>
-              <span class="price-pill">${item.price}</span>
-            </div>
-            <p>${item.desc}</p>
-            <button class="btn btn-roxo" style="width: 100%; justify-content: center;" onclick="openPixModal('${item.title}', '${item.price}')">
-              ${item.conquistado ? "Mandar outro mimo" : "Presentear"}
-            </button>
-          </div>
-        `;
-        grid.appendChild(card);
-      });
+    function switchTab(tabName, clickedBtn) {
+      document.querySelectorAll(".tab-panel").forEach(panel => panel.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
+      document.getElementById(`tab-${tabName}`).classList.add("active");
+      clickedBtn.classList.add("active");
     }
-
-    filterButtons.forEach(btn => {
-      btn.addEventListener("click", () => {
-        filterButtons.forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        renderItems(btn.dataset.filter);
-      });
-    });
 
     function openPixModal(title, price) {
       document.getElementById("modalTitle").textContent = title;
@@ -667,11 +665,11 @@
       const msg = `Oi Ceci! Acabei de te mandar um presente de bota-fora: "${title}" (${price}). Sucesso demais em SP!`;
       document.getElementById("modalWhatsappBtn").href =
         `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
-      pixModal.classList.add("open");
+      document.getElementById("pixModal").classList.add("open");
     }
 
     function closePixModal() {
-      pixModal.classList.remove("open");
+      document.getElementById("pixModal").classList.remove("open");
     }
 
     function copyPix() {
@@ -680,11 +678,9 @@
       });
     }
 
-    pixModal.addEventListener("click", (e) => {
-      if (e.target === pixModal) closePixModal();
+    document.getElementById("pixModal").addEventListener("click", (e) => {
+      if (e.target === document.getElementById("pixModal")) closePixModal();
     });
-
-    renderItems();
   </script>
 </body>
 </html>
