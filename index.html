@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bota-Fora da Ceci • Rumo a SP!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --roxo-inteli: #4A357A;
+      --roxo-pastel: #B6A4FA;
+      --lilas-fundo: #C7B8FF;
+      --rosa-pastel: #FFA8DE;
+      --azul-pastel: #A6D8FF;
+      --azul-janela: #91B2FF;
+      --laranja-pastel: #FFD29D;
+      --laranja-detalhe: #FF9F5A;
+      --vermelho-detalhe: #FF6B6B;
+      --amarelo-smile: #FFE885;
+      --branco: #FFFFFF;
+      --borda-cor: #3B2D54;
+      --borda: 2.5px solid var(--borda-cor);
+      --sombra: 4px 4px 0px var(--borda-cor);
+      --sombra-leve: 2px 2px 0px var(--borda-cor);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      color: var(--borda-cor);
+      min-height: 100vh;
+      background-color: var(--lilas-fundo);
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.35) 1px, transparent 1px),
+        linear-gradient(180deg, #B89BFF 0%, #E7A9F5 45%, #FFB3D1 75%, #FFD29D 100%);
+      background-size: 32px 32px, 32px 32px, 100% 100%;
+      padding: 24px 16px 64px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .window {
+      background: var(--branco);
+      border: var(--borda);
+      border-radius: 10px;
+      box-shadow: var(--sombra);
+      overflow: hidden;
+    }
+
+    .window-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 12px;
+      border-bottom: var(--borda);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .window-bar.azul { background: var(--azul-janela); }
+    .window-bar.rosa { background: var(--rosa-pastel); }
+    .window-bar.roxo { background: var(--roxo-pastel); }
+    .window-bar.laranja { background: var(--laranja-pastel); }
+
+    .win-controls {
+      display: flex;
+      gap: 4px;
+    }
+
+    .win-btn {
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--borda-cor);
+      background: var(--branco);
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 3px;
+      line-height: 1;
+    }
+
+    .top-strip {
+      background: var(--amarelo-smile);
+      border: var(--borda);
+      box-shadow: var(--sombra-leve);
+      border-radius: 999px;
+      padding: 6px 16px;
+      text-align: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero-window {
+      margin-bottom: 22px;
+    }
+
+    .hero-content {
+      padding: 28px 24px;
+      background: linear-gradient(135deg, #FFFFFF 0%, #F9F2FF 100%);
+    }
+
+    .tag-botafora {
+      display: inline-block;
+      background: var(--rosa-pastel);
+      border: 2px solid var(--borda-cor);
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      box-shadow: var(--sombra-leve);
+    }
+
+    .hero-content h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.9rem, 5vw, 2.7rem);
+      color: var(--roxo-inteli);
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .hero-content p {
+      font-size: 1rem;
+      max-width: 700px;
+      margin-bottom: 16px;
+    }
+
+    .link-inteli {
+      color: var(--roxo-inteli);
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-decoration-color: var(--rosa-pastel);
+      background: #F4EEFF;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .link-inteli:hover {
+      background: var(--amarelo-smile);
+    }
+
+    .abraco-box {
+      display: inline-block;
+      background: var(--azul-pastel);
+      border: 2px solid var(--borda-cor);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      box-shadow: var(--sombra-leve);
+      margin-bottom: 20px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 10px 18px;
+      border: var(--borda);
+      border-radius: 8px;
+      box-shadow: var(--sombra-leve);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--borda-cor);
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+
+    .btn:hover {
+      transform: translate(2px, 2px);
+      box-shadow: 0px 0px 0px var(--borda-cor);
+    }
+
+    .btn-laranja { background: var(--laranja-detalhe); }
+    .btn-rosa { background: var(--rosa-pastel); }
+    .btn-azul { background: var(--azul-pastel); }
+    .btn-roxo { background: var(--roxo-pastel); }
+    .btn-amarelo { background: var(--amarelo-smile); }
+
+    .stats-window {
+      margin-bottom: 22px;
+    }
+
+    .stats-body {
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #FFF9EC;
+    }
+
+    .stats-body strong {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.5rem;
+      color: var(--roxo-inteli);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .filter-btn {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 7px 14px;
+      border: 2px solid var(--borda-cor);
+      border-radius: 999px;
+      background: var(--branco);
+      color: var(--borda-cor);
+      box-shadow: var(--sombra-leve);
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--vermelho-detalhe);
+      color: #fff;
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0px var(--borda-cor);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 20px;
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      height: calc(100% - 34px);
+    }
+
+    .card-media {
+      width: 100%;
+      height: 185px; /* deixa um pouco mais altinha */
+      border: 2px solid var(--borda-cor);
+      border-radius: 8px;
+      background: #FFFFFF; /* fundo branco pra combinar com foto de roupa/produto */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.8rem;
+      margin-bottom: 12px;
+      overflow: hidden;
+      position: relative;
+      padding: 6px; /* respiro pros produtos não encostarem na borda */
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain; /* mostra a foto inteira sem cortar! */
+      display: block;
+      border-radius: 4px;
+    }
+
+    .card-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .price-pill {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 0.98rem;
+      padding: 3px 10px;
+      border: 2px solid var(--borda-cor);
+      border-radius: 6px;
+      background: var(--amarelo-smile);
+      box-shadow: 2px 2px 0px var(--borda-cor);
+      white-space: nowrap;
+    }
+
+    .card h3 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.08rem;
+      line-height: 1.25;
+      color: var(--roxo-inteli);
+    }
+
+    .card p {
+      font-size: 0.88rem;
+      margin: 6px 0 16px;
+      flex-grow: 1;
+      color: #4B3E60;
+    }
+
+    .card-window.conquistado {
+      opacity: 0.72;
+    }
+
+    .stamp-ok {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: var(--vermelho-detalhe);
+      color: #fff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border: 2px solid var(--borda-cor);
+      border-radius: 6px;
+      transform: rotate(4deg);
+    }
+
+    .free-window {
+      margin-top: 28px;
+    }
+
+    .free-body {
+      padding: 24px;
+      text-align: center;
+      background: linear-gradient(135deg, #FFF5FA 0%, #FFF4E6 100%);
+    }
+
+    .free-body h2 {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--roxo-inteli);
+      margin-bottom: 8px;
+    }
+
+    .free-body p {
+      margin-bottom: 16px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(59, 45, 84, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-window {
+      max-width: 430px;
+      width: 100%;
+    }
+
+    .modal-body {
+      padding: 20px;
+      background: var(--branco);
+    }
+
+    .modal-body h2 {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--roxo-inteli);
+      margin-bottom: 6px;
+    }
+
+    .modal-valor {
+      display: inline-block;
+      background: var(--amarelo-smile);
+      border: 2px solid var(--borda-cor);
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .pix-box {
+      background: #F6F0FF;
+      border: 2px solid var(--borda-cor);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin: 10px 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pix-box code {
+      font-weight: 700;
+      font-size: 0.95rem;
+      word-break: break-all;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.88rem;
+      color: var(--roxo-inteli);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-strip">
+      ✦ RN para SP • Bota-Fora da Ceci • Engenharia de Software no Inteli ✦
+    </div>
+
+    <header class="window hero-window">
+      <div class="window-bar azul">
+        <span>bota_fora_da_ceci.exe</span>
+        <div class="win-controls">
+          <span class="win-btn">–</span>
+          <span class="win-btn">□</span>
+          <span class="win-btn">×</span>
+        </div>
+      </div>
+      <div class="hero-content">
+        <span class="tag-botafora">CHÁ DE BOTA-FORA • 2027</span>
+        <h1>Partiu São Paulo, gente!</h1>
+        <p>
+          Em janeiro eu embarco para começar Engenharia de Software no
+          <a class="link-inteli" href="https://www.inteli.edu.br/" target="_blank" rel="noopener noreferrer">Inteli (Instituto de Tecnologia e Liderança)</a>,
+          e a melhor notícia é que conquistei uma <strong>bolsa integral</strong>!
+          Como não cabe nada grande na mala (e o coração já está apertando de saudade),
+          fiz essa listinha fofa para quem quiser me dar um presente de despedida e
+          deixar um pedacinho de si comigo lá em SP.
+        </p>
+        <div class="abraco-box">
+          Mais importante que qualquer presente é te ver e te dar um abraço antes de embarcar! 💛
+        </div>
+        <div class="hero-actions">
+          <button class="btn btn-laranja" onclick="openPixModal('Presente Surpresa (Valor Livre)', 'Valor livre')">
+            🎁 Mandar um Pix Livre
+          </button>
+          <a class="btn btn-rosa" id="btnConfirmarBotaFora" href="#" target="_blank">
+            🎉 Confirmar presença no Bota-Fora
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <section class="window stats-window">
+      <div class="window-bar laranja">
+        <span>carinho_acumulado.log</span>
+        <div class="win-controls">
+          <span class="win-btn">–</span>
+          <span class="win-btn">×</span>
+        </div>
+      </div>
+      <div class="stats-body">
+        <div>
+          <span style="font-size: 0.85rem; font-weight: 700;">Total já recebido até agora:</span><br>
+          <strong id="totalArrecadadoDisplay">R$ 0,00</strong>
+        </div>
+        <span style="font-size: 0.9rem; font-weight: 500;">Sem meta fechada, todo mimo já me ajuda a montar a nova rotina em SP.</span>
+      </div>
+    </section>
+
+    <nav class="filters" id="filters">
+      <button class="filter-btn active" data-filter="todos">Todos os itens</button>
+      <button class="filter-btn" data-filter="lembrancinha">Lembrancinhas</button>
+      <button class="filter-btn" data-filter="roupas">Roupas e Estilo</button>
+      <button class="filter-btn" data-filter="casa">Casa e Cozinha</button>
+      <button class="filter-btn" data-filter="sp">Primeiros Dias em SP</button>
+    </nav>
+
+    <main class="grid" id="itemsGrid"></main>
+
+    <section class="window free-window">
+      <div class="window-bar rosa">
+        <span>valor_livre.txt</span>
+        <div class="win-controls">
+          <span class="win-btn">–</span>
+          <span class="win-btn">×</span>
+        </div>
+      </div>
+      <div class="free-body">
+        <h2>Quer escolher outro valor?</h2>
+        <p>Qualquer quantia, de R$ 5 até o que o seu coração mandar, já vira história boa na minha chegada em SP.</p>
+        <button class="btn btn-amarelo" onclick="openPixModal('Presente Livre pro Bota-Fora', 'Qualquer valor')">
+          ✨ Contribuir com valor livre
+        </button>
+      </div>
+    </section>
+
+    <footer>
+      Feito com carinho pela Ceci (já treinando o HTML pro Inteli) ✦
+    </footer>
+  </div>
+
+  <div class="modal-backdrop" id="pixModal">
+    <div class="window modal-window">
+      <div class="window-bar roxo">
+        <span>enviar_presente.exe</span>
+        <div class="win-controls">
+          <button class="win-btn" style="cursor: pointer;" onclick="closePixModal()">×</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <h2 id="modalTitle">Nome do Item</h2>
+        <div class="modal-valor" id="modalValue">R$ 0,00</div>
+        <p style="font-size: 0.92rem;">Copie a chave Pix abaixo para enviar o seu presente direto, sem taxas.</p>
+        <div class="pix-box">
+          <code id="pixKeyText">84991367768</code>
+          <button class="btn btn-azul" style="padding: 5px 10px; font-size: 0.82rem;" onclick="copyPix()">
+            Copiar
+          </button>
+        </div>
+        <div id="copyFeedback" style="font-size: 0.82rem; font-weight: 700; color: var(--roxo-inteli); min-height: 18px;"></div>
+        <div class="modal-actions">
+          <a class="btn btn-laranja" id="modalWhatsappBtn" href="#" target="_blank" style="justify-content: center;">
+            💬 Avisar a Ceci no WhatsApp
+          </a>
+          <button class="btn btn-rosa" onclick="closePixModal()" style="justify-content: center;">
+            Voltar para a lista
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ====== CONFIGURAÇÕES ======
+    const PIX_KEY = "84991367768";
+    const WHATSAPP_NUMBER = "5584991367768";
+    const TOTAL_ARRECADADO = 0;
+    // ===========================
+
+    const items = [
+      // Lembrancinhas
+      { id: 1, category: "lembrancinha", catLabel: "lembrancinha.gif", barColor: "laranja", emoji: "🌽", img: "fotos/cuscuz.jpg", title: "1 Cuscuz de respeito", desc: "Porque café não rola, mas um cuscuzinho salva qualquer manhã em SP!", price: "R$ 5,00" },
+      { id: 2, category: "lembrancinha", catLabel: "lembrancinha.gif", barColor: "laranja", emoji: "🚇", img: "", title: "1 Passagem de metrô", desc: "Para eu explorar SP e prometer que não vou me perder na Sé.", price: "R$ 10,00" },
+      { id: 3, category: "lembrancinha", catLabel: "lembrancinha.gif", barColor: "laranja", emoji: "🫧", img: "fotos/esponja-e-detergente.jpg", title: "Esponja e detergente", desc: "O pacotinho oficial de quem virou adulta independente.", price: "R$ 15,00" },
+      { id: 4, category: "lembrancinha", catLabel: "lembrancinha.gif", barColor: "laranja", emoji: "🧻", img: "fotos/pano-microfibra.jpg", title: "Kit panos de microfibra", desc: "Para manter o apê minúsculo sempre brilhando.", price: "R$ 20,00" },
+
+      // Roupas e Estilo
+      { id: 5, category: "roupas", catLabel: "lookinho.png", barColor: "rosa", emoji: "👚", img: "fotos/brusinhas.jpg", title: "Brusinhas", desc: "Para variar os looks da faculdade e não ir com a mesma cara toda semana.", price: "R$ 50,00" },
+      { id: 6, category: "roupas", catLabel: "lookinho.png", barColor: "rosa", emoji: "🧥", img: "fotos/brusinhas-de-frio.jpg", title: "Brusinha de frio", desc: "Essencial para uma potiguar aguentar a garoa gelada de São Paulo.", price: "R$ 90,00" },
+      { id: 7, category: "roupas", catLabel: "lookinho.png", barColor: "rosa", emoji: "👖", img: "fotos/jeans.jpg", title: "Calça jeans", desc: "Aquela peça curinga que vai com tudo na aula e nos rolês.", price: "R$ 120,00" },
+      { id: 8, category: "roupas", catLabel: "lookinho.png", barColor: "rosa", emoji: "🧦", img: "fotos/meias-de-frio.jpg", title: "Meias de frio e segunda pele", desc: "Para manter os pés e o corpo quentinhos no inverno paulistano.", price: "R$ 65,00" },
+      { id: 23, category: "roupas", catLabel: "lookinho.png", barColor: "rosa", emoji: "👟", img: "", title: "Tênis esportivo", desc: "Para bater perna em SP e manter o foco nos treinos.", price: "R$ 180,00" },
+
+      // Casa e Cozinha
+      { id: 9, category: "casa", catLabel: "ape_sp.jpg", barColor: "azul", emoji: "🍽️", img: "fotos/pratos-e-bowls.jpg", title: "2 Pratos e 2 bowls", desc: "Para comer meu cuscuz, sopa e açaí com estilo no quarto.", price: "R$ 45,00" },
+      { id: 10, category: "casa", catLabel: "ape_sp.jpg", barColor: "azul", emoji: "🥡", img: "fotos/pote-hermeticos.jpg", title: "Kit 4 potes herméticos", desc: "O projeto marmitinha da semana agradece demais.", price: "R$ 60,00" },
+      { id: 11, category: "casa", catLabel: "ape_sp.jpg", barColor: "azul", emoji: "🛏️", img: "", title: "Edredom leve", desc: "Para aqueles dias de meia estação em que o edredom grosso esquenta demais.", price: "R$ 80,00" },
+      { id: 12, category: "casa", catLabel: "ape_sp.jpg", barColor: "azul", emoji: "😴", img: "", title: "Lençol solteiro box e fronha", desc: "Conforto garantido para dormir bem depois das aulas de programação.", price: "R$ 85,00" },
+      { id: 13, category: "casa", catLabel: "ape_sp.jpg", barColor: "azul", emoji: "🧺", img: "fotos/cesto-dobravel.jpg", title: "Cesto dobrável multiuso", desc: "Serve de cesto de roupa suja e mini tanque tudo em um só.", price: "R$ 100,00" },
+      { id: 14, category: "casa", catLabel: "ape_sp.jpg", barColor: "azul", emoji: "💨", img: "fotos/varal.jpg", title: "Varal de chão slim", desc: "Para secar roupa no apê sem tropeçar em nada.", price: "R$ 110,00" },
+      { id: 15, category: "casa", catLabel: "ape_sp.jpg", barColor: "azul", emoji: "🌀", img: "fotos/ferro.jpg", title: "Ferro de passar compacto", desc: "Para ir bem arrumada nos seminários do Inteli.", price: "R$ 120,00" },
+      { id: 16, category: "casa", catLabel: "ape_sp.jpg", barColor: "azul", emoji: "☁️", img: "fotos/travesseiro.jpg", title: "Travesseiro ortopédico cervical", desc: "Para sonhar com o RN mantendo a coluna intacta.", price: "R$ 150,00" },
+      { id: 17, category: "casa", catLabel: "ape_sp.jpg", barColor: "azul", emoji: "🥤", img: "fotos/mixer.jpg", title: "Mixer 3 em 1", desc: "Vitaminas e receitinhas rápidas sem ocupar o armário inteiro.", price: "R$ 160,00" },
+      { id: 18, category: "casa", catLabel: "ape_sp.jpg", barColor: "azul", emoji: "🍳", img: "fotos/panelas.jpg", title: "Kit panelas de indução", desc: "O fogão do apê só aceita panela de indução, esse é o item principal da cozinha.", price: "R$ 250,00" },
+      { id: 24, category: "casa", catLabel: "ape_sp.jpg", barColor: "azul", emoji: "🌽", img: "", title: "Cuscuzeira de indução", desc: "Item de sobrevivência nordestina adaptado pro fogão de indução de SP.", price: "R$ 95,00" },
+      { id: 25, category: "casa", catLabel: "ape_sp.jpg", barColor: "azul", emoji: "🧹", img: "", title: "Kit rodo, vassoura e balde", desc: "O trio oficial para deixar o quarto sempre nos trinques.", price: "R$ 75,00" },
+      { id: 26, category: "casa", catLabel: "ape_sp.jpg", barColor: "azul", emoji: "🧴", img: "", title: "Kit limpeza", desc: "Desinfetante, álcool e tudo que dá aquele cheirinho de casa limpa.", price: "R$ 40,00" },
+      { id: 27, category: "casa", catLabel: "ape_sp.jpg", barColor: "azul", emoji: "🔌", img: "", title: "Extensão / filtro de linha", desc: "Porque nunca tem tomada perto o suficiente da cama ou da mesa.", price: "R$ 45,00" },
+
+      // Primeiros Dias em SP
+      { id: 19, category: "sp", catLabel: "rotina_sp.exe", barColor: "roxo", emoji: "💳", img: "", title: "Recarga de Bilhete Único", desc: "Para ir e voltar do mercado e desbravar a cidade.", price: "R$ 25,00" },
+      { id: 20, category: "sp", catLabel: "rotina_sp.exe", barColor: "roxo", emoji: "🍎", img: "", title: "Primeira feira em SP", desc: "Frutinhas e verduras frescas para começar bem o mês.", price: "R$ 35,00" },
+      { id: 21, category: "sp", catLabel: "rotina_sp.exe", barColor: "roxo", emoji: "🧼", img: "fotos/lavanderia.jpg", title: "Ciclo de lavanderia", desc: "Para estrear a lavanderia do prédio sem susto.", price: "R$ 50,00" },
+      { id: 22, category: "sp", catLabel: "rotina_sp.exe", barColor: "roxo", emoji: "🛒", img: "", title: "Vale mercado do mês", desc: "Arroz, feijão, flocão de milho e o essencial dos primeiros dias.", price: "R$ 80,00" },
+      { id: 28, category: "sp", catLabel: "rotina_sp.exe", barColor: "roxo", emoji: "📓", img: "", title: "Cadernos", desc: "Para anotar as aulas, códigos e ideias novas do semestre.", price: "R$ 55,00" },
+      { id: 29, category: "sp", catLabel: "rotina_sp.exe", barColor: "roxo", emoji: "☂️", img: "", title: "Guarda-chuva compacto", desc: "Para não ser pega de surpresa pela garoa paulistana.", price: "R$ 40,00" },
+      { id: 30, category: "sp", catLabel: "rotina_sp.exe", barColor: "roxo", emoji: "🌧️", img: "", title: "Capa de chuva", desc: "Para quando a chuva de São Paulo resolver cair na hora de ir pra aula.", price: "R$ 45,00" }
+    ];
+
+    const grid = document.getElementById("itemsGrid");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const pixModal = document.getElementById("pixModal");
+
+    document.getElementById("pixKeyText").textContent = PIX_KEY;
+    document.getElementById("totalArrecadadoDisplay").textContent =
+      TOTAL_ARRECADADO.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+    document.getElementById("btnConfirmarBotaFora").href =
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Oi Ceci! Quero confirmar minha presença no seu bota-fora!")}`;
+
+    function renderItems(filter = "todos") {
+      grid.innerHTML = "";
+      const filtered = filter === "todos" ? items : items.filter(i => i.category === filter);
+
+      filtered.forEach(item => {
+        const card = document.createElement("article");
+        card.className = `window card-window${item.conquistado ? " conquistado" : ""}`;
+        const mediaContent = item.img
+          ? `<img src="${encodeURI(item.img)}" alt="${item.title}">`
+          : `<span>${item.emoji}</span>`;
+
+        card.innerHTML = `
+          <div class="window-bar ${item.barColor}">
+            <span>${item.catLabel}</span>
+            <div class="win-controls">
+              <span class="win-btn">–</span>
+              <span class="win-btn">×</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-media">
+              ${mediaContent}
+              ${item.conquistado ? '<span class="stamp-ok">JÁ GARANTIDO</span>' : ""}
+            </div>
+            <div class="card-header-row">
+              <h3>${item.title}</h3>
+              <span class="price-pill">${item.price}</span>
+            </div>
+            <p>${item.desc}</p>
+            <button class="btn btn-roxo" style="width: 100%; justify-content: center;" onclick="openPixModal('${item.title}', '${item.price}')">
+              ${item.conquistado ? "Mandar outro mimo" : "Presentear"}
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderItems(btn.dataset.filter);
+      });
+    });
+
+    function openPixModal(title, price) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalValue").textContent = price;
+      document.getElementById("copyFeedback").textContent = "";
+      const msg = `Oi Ceci! Acabei de te mandar um presente de bota-fora: "${title}" (${price}). Sucesso demais em SP!`;
+      document.getElementById("modalWhatsappBtn").href =
+        `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      pixModal.classList.add("open");
+    }
+
+    function closePixModal() {
+      pixModal.classList.remove("open");
+    }
+
+    function copyPix() {
+      navigator.clipboard.writeText(PIX_KEY).then(() => {
+        document.getElementById("copyFeedback").textContent = "Chave Pix copiada! Muito obrigada!";
+      });
+    }
+
+    pixModal.addEventListener("click", (e) => {
+      if (e.target === pixModal) closePixModal();
+    });
+
+    renderItems();
+  </script>
+</body>
+</html>
